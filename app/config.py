@@ -6,14 +6,14 @@ NEXUS_BASE_URL = os.environ["NEXUS_BASE_URL"]
 NEXUS_API_KEY = os.environ["NEXUS_API_KEY"]
 
 MODELS = {
-    "stt": "whisper-1",
-    "vision": "claude-haiku-5-5",
-    "answer": "claude-haiku-5-5",
+    "stt": "gemma-4-e2b",
+    "vision": "gemma-4-e2b",
+    "answer": "nova-micro",
     "validator": "gpt-5-nano",
-    "reply": "claude-haiku-5-5",
+    "reply": "nova-micro",
     "tts": "polly-standard",
 }
 
-# Hindi ke liye Polly voice (neural-supported)
-TTS_VOICE = "Kajal"
+# Hindi ke liye Polly voice (standard engine)
+TTS_VOICE = "Aditi"
 LANG = "hi"
