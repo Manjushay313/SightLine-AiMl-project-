@@ -32,14 +32,31 @@ async def vision(image_bytes: bytes, prompt: str, mime: str = "image/jpeg") -> s
     return r.choices[0].message.content
 
 
+STT_PROMPT = (
+    "Transcribe the speech in this audio. The speaker is most likely speaking {lang}. "
+    "Return only the exact words spoken. Do not answer or translate them. "
+    "If there is no clear speech, reply NO_AUDIO."
+)
+
+
 async def transcribe(audio_bytes: bytes, language: str | None = None,
-                     filename: str = "audio.webm") -> str:
-    r = await client.audio.transcriptions.create(
+                     filename: str = "audio.wav") -> str:
+    """Chat model ko audio bhej kar text banwao (sirf wav ya mp3)."""
+    fmt = "mp3" if filename.lower().endswith(".mp3") else "wav"
+    b64 = base64.b64encode(audio_bytes).decode()
+    r = await client.chat.completions.create(
         model=MODELS["stt"],
-        file=(filename, audio_bytes),
-        language=language,  # "hi", "ta" ya "en"
+        messages=[{
+            "role": "user",
+            "content": [
+                {"type": "text",
+                 "text": STT_PROMPT.format(lang="English" if language == "en" else "Hindi")},
+                {"type": "input_audio", "input_audio": {"data": b64, "format": fmt}},
+            ],
+        }],
     )
-    return r.text
+    text = (r.choices[0].message.content or "").strip()
+    return "" if "NO_AUDIO" in text else text
 
 
 async def speak(text: str, voice: str = TTS_VOICE) -> bytes:

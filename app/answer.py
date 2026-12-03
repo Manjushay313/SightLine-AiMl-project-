@@ -16,7 +16,11 @@ Rules:
 Return ONLY JSON:
 {"answer": "...", "certainty": "high|medium|low", "used_saved_label": true|false, "needs_recapture": true|false}"""
 
-NOT_VISIBLE = "मुझे यह साफ़ नहीं दिख रहा।"
+NOT_VISIBLE = {"hi": "मुझे यह साफ़ नहीं दिख रहा।", "en": "I cannot see this clearly."}
+LABEL_PREFIX = {"hi": "सेव किए गए लेबल के अनुसार, ", "en": "According to the saved label: "}
+ENGLISH = """
+LANGUAGE OVERRIDE: write the "answer" value in simple English, not Hindi.
+Express certainty and masked digits in English too."""
 
 
 def _result(text, certainty, source, recapture, ev, tip=""):
@@ -33,14 +37,15 @@ def _result(text, certainty, source, recapture, ev, tip=""):
 
 
 async def answer_question(question: str, v: dict, lang: str = "hi") -> dict:
+    lang = "en" if lang == "en" else "hi"
     ev = validate.build_evidence(v)
-    tip = validate.recapture_tip(v.get("quality_issues", []))
+    tip = validate.recapture_tip(v.get("quality_issues", []), lang)
     visible = " ".join(f["value"] for f in ev["clear"])
     label = labels.find_label(visible) if visible else None
 
     # Kuch bhi padha nahi gaya: model ko bulana hi nahi (credits bhi bachte hain)
     if not ev["clear"] and not label:
-        return _result(NOT_VISIBLE, "low", "image", True, ev, tip)
+        return _result(NOT_VISIBLE[lang], "low", "image", True, ev, tip)
 
     lines = [f"- {f['label']}: {f['value']}" for f in ev["clear"]]
     evidence = "<image_text>\n" + "\n".join(lines) + "\n</image_text>\n"
@@ -49,7 +54,8 @@ async def answer_question(question: str, v: dict, lang: str = "hi") -> dict:
         evidence += (f"<saved_label>name: {label['name']}; "
                      f"details: {label['description']}</saved_label>\n")
 
-    raw = await nexus.chat(SYSTEM, f"{evidence}\nQuestion: {question}", "answer")
+    system = SYSTEM + ENGLISH if lang == "en" else SYSTEM
+    raw = await nexus.chat(system, f"{evidence}\nQuestion: {question}", "answer")
     res = _parse_json(raw)
 
     allowed = visible + " " + question
@@ -57,12 +63,12 @@ async def answer_question(question: str, v: dict, lang: str = "hi") -> dict:
         allowed += f" {label['name']} {label['description']}"
 
     if "answer" not in res or not validate.answer_is_supported(res["answer"], allowed):
-        return _result(NOT_VISIBLE, "low", "image", True, ev, tip)
+        return _result(NOT_VISIBLE[lang], "low", "image", True, ev, tip)
 
     certainty = res.get("certainty") if res.get("certainty") in ("high", "medium", "low") else "low"
     from_label = bool(label) and bool(res.get("used_saved_label"))
     text = res["answer"]
     if from_label:
-        text = "सेव किए गए लेबल के अनुसार, " + text
+        text = LABEL_PREFIX[lang] + text
     return _result(text, certainty, "saved_label" if from_label else "image",
                    bool(res.get("needs_recapture")), ev, tip)
