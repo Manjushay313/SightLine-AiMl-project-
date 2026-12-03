@@ -1,0 +1,7 @@
+fastapi
+fastapi
+uvicorn[standard]
+python-multipart
+python-dotenv
+pydantic
+openai

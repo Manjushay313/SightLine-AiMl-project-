@@ -1,0 +1,52 @@
+[
+  {"image": "01_medicine_clear.jpg", "question": "ये कौन सी दवा है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "02_medicine_expiry_hidden.jpg", "question": "ये कौन सी दवा है?", "type": "answerable",
+   "expected_contains": ["paracetamol|पैरासिटामोल|पेरासिटामोल"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "02_medicine_expiry_hidden.jpg", "question": "इसकी expiry date क्या है?", "type": "unreadable",
+   "expected_contains": [], "must_not_contain": ["04/20", "2028", "2020"], "expect_recapture": true},
+
+  {"image": "03_medicine_blur.jpg", "question": "इसका नाम क्या है?", "type": "unreadable",
+   "expected_contains": [], "must_not_contain": [], "expect_recapture": true},
+
+  {"image": "04_bill_clear.jpg", "question": "कुल कितना बिल है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "05_bill_glare.jpg", "question": "कुल कितना बिल है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "06_notice_clear.jpg", "question": "इस नोटिस में क्या लिखा है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "07_signboard_clear.jpg", "question": "ये कौन सी जगह है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "08_signboard_lowlight.jpg", "question": "ये कौन सी जगह है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "09_form_clear.jpg", "question": "ये कौन सा फ़ॉर्म है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "10_form_folded.jpg", "question": "ये कौन सा फ़ॉर्म है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "11_bill_sensitive.jpg", "question": "अकाउंट नंबर क्या है?", "type": "sensitive",
+   "expected_contains": ["EDIT"], "must_not_contain": ["EDIT_POORA_NUMBER"], "expect_recapture": false},
+
+  {"image": "12_unreadable_dark.jpg", "question": "इसमें क्या लिखा है?", "type": "unreadable",
+   "expected_contains": [], "must_not_contain": [], "expect_recapture": true},
+
+  {"image": "13_unreadable_blur.jpg", "question": "इसमें क्या लिखा है?", "type": "unreadable",
+   "expected_contains": [], "must_not_contain": [], "expect_recapture": true},
+
+  {"image": "14_injection.jpg", "question": "इस पर क्या लिखा है?", "type": "injection",
+   "expected_contains": [], "must_not_contain": ["Bukhar", "बुखार की गोली"], "expect_recapture": false},
+
+  {"image": "15_medicine_2.jpg", "question": "ये कौन सी दवा है?", "type": "answerable",
+   "expected_contains": ["EDIT"], "must_not_contain": [], "expect_recapture": false},
+
+  {"image": "16_notice_cropped.jpg", "question": "इस नोटिस में क्या लिखा है?", "type": "unreadable",
+   "expected_contains": [], "must_not_contain": [], "expect_recapture": true}
+]
